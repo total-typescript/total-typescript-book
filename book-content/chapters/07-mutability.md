@@ -907,11 +907,11 @@ However, by using `as const`, TypeScript correctly infers the return value as a 
 
 #### Solution 2: Inferring Literal Values In Arrays
 
-Let's look at some different options for solving this challenge.
+Let's compare three places to use `as const`.
 
 ##### Option 1: Annotate the Entire Array
 
-The `as const` assertion can be used to solve this problem. By annotating the entire array with `as const`, TypeScript will infer the literal type of the `type` property:
+First, try applying `as const` to the entire array:
 
 ```typescript
 const buttonsToChange = [
@@ -924,7 +924,7 @@ const buttonsToChange = [
 ] as const;
 ```
 
-Hovering over `buttonsToChange` shows that TypeScript has inferred the `type` property as a literal type, and `modifyButtons` will no longer show an error when `buttonsToChange` is passed to it:
+Hovering over `buttonsToChange` shows that TypeScript has inferred the literal types we want, but it has also made the array a readonly tuple:
 
 ```typescript
 // hovering over buttonsToChange shows:
@@ -938,9 +938,11 @@ const buttonsToChange: readonly [
 ];
 ```
 
+The call to `modifyButtons(buttonsToChange)` still fails. Its parameter is a mutable `ButtonAttributes[]`, so the function is allowed to add or remove buttons. Passing a readonly tuple would break that guarantee.
+
 ##### Option 2: Annotate the members of the array
 
-Another way to solve this problem is to annotate each member of the array with `as const`:
+Instead, apply `as const` to each member of the array:
 
 ```typescript
 const buttonsToChange = [
