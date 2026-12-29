@@ -127,9 +127,9 @@ function printAlbumInfo(album: Album) {
 We can then call the function and pass in an instance of the `Album` class:
 
 ```typescript
-printAlbumInfo(sixtyNineLoveSongsAlbum);
+printAlbumInfo(loopFindingJazzRecords);
 
-// Output: 69 Love Songs by The Magnetic Fields, released in 1999.
+// Output: Loop Finding Jazz Records by Jan Jelinek, released in 2001.
 ```
 
 While using a class as a type is possible, it's a much more common pattern to require classes to implement a specific interface.
